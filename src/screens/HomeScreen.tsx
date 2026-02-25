@@ -12,6 +12,7 @@ import {
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import BottomNavigation from '../components/BottomNavigation';
 
 const { width } = Dimensions.get('window');
 
@@ -51,7 +52,7 @@ const ManagementSection = ({ title, icon, children }: { title: string; icon: str
   </View>
 );
 
-const HomeScreen = () => {
+const HomeScreen = ({ onTabPress }: { onTabPress: (tab: string) => void }) => {
   return (
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#B3E5FC" />
@@ -81,7 +82,7 @@ const HomeScreen = () => {
               <View style={styles.bannerTextContainer}>
                 <Text style={styles.bannerHindiTitle}>Time बचेगा, Money बढ़ेगा</Text>
                 <Text style={styles.bannerSubTitle}>Jobs Post करें Drivers Fast Hire करें</Text>
-                <TouchableOpacity style={styles.postJobBtn}>
+                <TouchableOpacity style={styles.postJobBtn} onPress={() => onTabPress('jobs')}>
                   <Text style={styles.postJobBtnText}>POST JOB NOW</Text>
                 </TouchableOpacity>
               </View>
@@ -131,8 +132,12 @@ const HomeScreen = () => {
         {/* Sections */}
         <ManagementSection title="Jobs Management" icon="briefcase">
           <ManagementCard title="Add Jobs" icon="briefcase-plus" />
-          <ManagementCard title="View Jobs" icon="account-search" />
-          <ManagementCard title="View Applications" icon="handshake" />
+          <TouchableOpacity onPress={() => onTabPress('jobs')} style={{ width: '31%' }}>
+            <ManagementCard title="View Jobs" icon="account-search" />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => onTabPress('history')} style={{ width: '31%' }}>
+            <ManagementCard title="View Applications" icon="handshake" />
+          </TouchableOpacity>
         </ManagementSection>
 
         <ManagementSection title="Driver Management" icon="account-group">
@@ -161,27 +166,7 @@ const HomeScreen = () => {
         <View style={{ height: 100 }} />
       </ScrollView>
 
-      {/* Bottom Navigation */}
-      <View style={styles.bottomNav}>
-        <TouchableOpacity style={styles.navItem}>
-          <Ionicons name="home" size={24} color="#FFF" />
-          <Text style={styles.navText}>Home</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.navItem}>
-          <Icon name="briefcase-clock" size={24} color="#90A4AE" />
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.navItem}>
-          <View style={styles.megaphoneCircle}>
-            <Icon name="megaphone" size={24} color="#FF9800" />
-          </View>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.navItem}>
-          <Icon name="briefcase" size={24} color="#90A4AE" />
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.navItem}>
-          <Ionicons name="person" size={24} color="#90A4AE" />
-        </TouchableOpacity>
-      </View>
+      <BottomNavigation activeTab="home" onTabPress={onTabPress} />
     </View>
   );
 };
@@ -422,35 +407,6 @@ const styles = StyleSheet.create({
   comingSoonSection: {
     marginTop: 28,
     paddingHorizontal: 20,
-  },
-  bottomNav: {
-    position: 'absolute',
-    bottom: 0,
-    width: '100%',
-    height: 75,
-    backgroundColor: '#0D47A1',
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    paddingBottom: 15,
-    borderTopLeftRadius: 5,
-    borderTopRightRadius: 5,
-  },
-  navItem: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  navText: {
-    color: '#FFF',
-    fontSize: 11,
-    marginTop: 4,
-    fontWeight: '600',
-  },
-  megaphoneCircle: {
-    width: 48,
-    height: 48,
-    justifyContent: 'center',
-    alignItems: 'center',
   },
 });
 
