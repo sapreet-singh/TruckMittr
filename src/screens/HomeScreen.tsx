@@ -26,8 +26,8 @@ const HomeScreen = ({ onTabPress }: { onTabPress: (tab: string) => void }) => {
         <View style={styles.headerBackground}>
           <View style={styles.userInfo}>
             <View>
-              <Text style={styles.userName}>Hi, Madan Dhillon 👋</Text>
-              <Text style={styles.userId}>TM2602HRTR29206</Text>
+              <Text style={styles.userName}>Hi, Vibhu Babbar 👋</Text>
+              <Text style={styles.userId}>TS0001</Text>
               <Text style={styles.userRole}>Transporter Pro</Text>
             </View>
             <View style={styles.profileWrapper}>
