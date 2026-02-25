@@ -6,56 +6,20 @@ import {
   ScrollView,
   TouchableOpacity,
   TextInput,
-  Dimensions,
   StatusBar,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import BottomNavigation from '../components/BottomNavigation';
-
-const { width } = Dimensions.get('window');
-
-// Reusable Management Card Component
-const ManagementCard = ({ title, icon, color, iconType = 'material' }: { title: string; icon: string; color?: string, iconType?: 'material' | 'font-awesome' | 'ionicons' }) => {
-  const renderIcon = () => {
-    switch (iconType) {
-      case 'font-awesome':
-        return <FontAwesome name={icon} size={32} color={color || '#1A237E'} />;
-      case 'ionicons':
-        return <Ionicons name={icon} size={32} color={color || '#1A237E'} />;
-      default:
-        return <Icon name={icon} size={36} color={color || '#1A237E'} />;
-    }
-  };
-
-  return (
-    <TouchableOpacity style={styles.card}>
-      <View style={styles.cardIconContainer}>
-        {renderIcon()}
-      </View>
-      <Text style={styles.cardText}>{title}</Text>
-    </TouchableOpacity>
-  );
-};
-
-// Reusable Management Section Component
-const ManagementSection = ({ title, icon, children }: { title: string; icon: string; children: React.ReactNode }) => (
-  <View style={styles.section}>
-    <View style={styles.sectionHeader}>
-      <Icon name={icon} size={22} color="#1A237E" style={styles.sectionIcon} />
-      <Text style={styles.sectionTitle}>{title}</Text>
-    </View>
-    <View style={styles.cardGrid}>
-      {children}
-    </View>
-  </View>
-);
+import ManagementCard from '../components/ManagementCard';
+import ManagementSection from '../components/ManagementSection';
+import { Colors } from '../theme/colors';
 
 const HomeScreen = ({ onTabPress }: { onTabPress: (tab: string) => void }) => {
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#B3E5FC" />
+      <StatusBar barStyle="dark-content" backgroundColor={Colors.primaryLight} />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         
         {/* Header Section */}
@@ -68,7 +32,7 @@ const HomeScreen = ({ onTabPress }: { onTabPress: (tab: string) => void }) => {
             </View>
             <View style={styles.profileWrapper}>
               <View style={styles.profileCircle}>
-                <Ionicons name="person" size={40} color="#1A237E" />
+                <Ionicons name="person" size={40} color={Colors.secondary} />
               </View>
               <View style={styles.progressBadge}>
                 <Text style={styles.progressText}>60%</Text>
@@ -102,7 +66,7 @@ const HomeScreen = ({ onTabPress }: { onTabPress: (tab: string) => void }) => {
               style={styles.searchInput}
               placeholderTextColor="#999"
             />
-            <Ionicons name="search" size={22} color="#1A237E" />
+            <Ionicons name="search" size={22} color={Colors.secondary} />
           </View>
         </View>
 
@@ -111,39 +75,35 @@ const HomeScreen = ({ onTabPress }: { onTabPress: (tab: string) => void }) => {
           <TouchableOpacity style={[styles.quickBtn, styles.dashboardBtn]}>
             <View style={styles.quickBtnLeft}>
               <View style={styles.quickBtnIconBg}>
-                <Icon name="view-dashboard" size={18} color="#FFF" />
+                <Icon name="view-dashboard" size={18} color={Colors.white} />
               </View>
               <Text style={styles.quickBtnText}>Dashboard</Text>
             </View>
-            <Ionicons name="chevron-forward" size={18} color="#FFF" />
+            <Ionicons name="chevron-forward" size={18} color={Colors.white} />
           </TouchableOpacity>
 
           <TouchableOpacity style={[styles.quickBtn, styles.whatsappBtn]}>
             <View style={styles.quickBtnLeft}>
               <View style={styles.quickBtnIconBg}>
-                <FontAwesome name="whatsapp" size={18} color="#FFF" />
+                <FontAwesome name="whatsapp" size={18} color={Colors.white} />
               </View>
               <Text style={styles.quickBtnText}>Join WhatsApp</Text>
             </View>
-            <Ionicons name="chevron-forward" size={18} color="#FFF" />
+            <Ionicons name="chevron-forward" size={18} color={Colors.white} />
           </TouchableOpacity>
         </View>
 
         {/* Sections */}
         <ManagementSection title="Jobs Management" icon="briefcase">
           <ManagementCard title="Add Jobs" icon="briefcase-plus" />
-          <TouchableOpacity onPress={() => onTabPress('jobs')} style={{ width: '31%' }}>
-            <ManagementCard title="View Jobs" icon="account-search" />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => onTabPress('history')} style={{ width: '31%' }}>
-            <ManagementCard title="View Applications" icon="handshake" />
-          </TouchableOpacity>
+          <ManagementCard title="View Jobs" icon="account-search" onPress={() => onTabPress('jobs')} />
+          <ManagementCard title="View Applications" icon="handshake" onPress={() => onTabPress('history')} />
         </ManagementSection>
 
         <ManagementSection title="Driver Management" icon="account-group">
           <ManagementCard title="Add Driver" icon="account-plus" />
           <ManagementCard title="Driver List" icon="format-list-bulleted" />
-          <ManagementCard title="Get Your Driver Verified" icon="account-check" color="#4CAF50" />
+          <ManagementCard title="Get Your Driver Verified" icon="account-check" color={Colors.success} />
         </ManagementSection>
 
         <ManagementSection title="Vehicle Verification" icon="car">
@@ -158,12 +118,12 @@ const HomeScreen = ({ onTabPress }: { onTabPress: (tab: string) => void }) => {
 
         <View style={styles.comingSoonSection}>
           <View style={styles.sectionHeader}>
-            <Icon name="clock-outline" size={22} color="#1A237E" style={styles.sectionIcon} />
+            <Icon name="clock-outline" size={22} color={Colors.secondary} style={styles.sectionIcon} />
             <Text style={styles.sectionTitle}>Coming Soon</Text>
           </View>
         </View>
 
-        <View style={{ height: 100 }} />
+        <View style={styles.bottomSpacer} />
       </ScrollView>
 
       <BottomNavigation activeTab="home" onTabPress={onTabPress} />
@@ -174,13 +134,13 @@ const HomeScreen = ({ onTabPress }: { onTabPress: (tab: string) => void }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8F9FA',
+    backgroundColor: Colors.background,
   },
   scrollContent: {
     flexGrow: 1,
   },
   headerBackground: {
-    backgroundColor: '#B3E5FC',
+    backgroundColor: Colors.primaryLight,
     paddingTop: 15,
     paddingHorizontal: 20,
     borderBottomLeftRadius: 40,
@@ -196,147 +156,149 @@ const styles = StyleSheet.create({
   userName: {
     fontSize: 24,
     fontWeight: '800',
-    color: '#01579B',
+    color: Colors.primaryDark,
   },
   userId: {
     fontSize: 14,
-    color: '#0277BD',
+    color: Colors.primaryDark,
+    opacity: 0.8,
     fontWeight: '600',
   },
   userRole: {
-    fontSize: 14,
-    color: '#0277BD',
+    fontSize: 12,
+    color: Colors.primaryDark,
+    opacity: 0.6,
+    fontWeight: '500',
   },
   profileWrapper: {
     position: 'relative',
   },
   profileCircle: {
-    width: 75,
-    height: 75,
-    borderRadius: 37.5,
-    backgroundColor: '#FFF',
+    width: 70,
+    height: 70,
+    borderRadius: 35,
+    backgroundColor: Colors.white,
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 3,
-    borderColor: '#FFD600',
+    borderWidth: 2,
+    borderColor: Colors.white,
   },
   progressBadge: {
     position: 'absolute',
-    bottom: -8,
-    alignSelf: 'center',
-    backgroundColor: '#FFF',
-    paddingHorizontal: 10,
-    paddingVertical: 2,
+    bottom: -5,
+    right: -5,
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
     borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#4CAF50',
-    elevation: 2,
+    borderWidth: 2,
+    borderColor: Colors.white,
   },
   progressText: {
+    color: Colors.white,
     fontSize: 10,
-    color: '#4CAF50',
     fontWeight: 'bold',
   },
   bannerOuter: {
-    backgroundColor: 'rgba(255, 255, 255, 0.4)',
-    borderRadius: 150, // Large radius for oval shape
-    overflow: 'hidden',
-    marginTop: 10,
+    marginTop: 20,
   },
   bannerInner: {
-    flexDirection: 'row',
+    backgroundColor: Colors.white,
+    borderRadius: 20,
     padding: 20,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
   },
   bannerTextContainer: {
     flex: 1,
-    zIndex: 1,
   },
   bannerHindiTitle: {
-    fontSize: 18,
-    fontWeight: '900',
-    color: '#000',
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: Colors.text,
+    marginBottom: 5,
   },
   bannerSubTitle: {
-    fontSize: 14,
-    color: '#01579B',
-    fontWeight: '700',
-    marginVertical: 4,
+    fontSize: 12,
+    color: Colors.textMuted,
+    marginBottom: 15,
   },
   postJobBtn: {
-    backgroundColor: '#212121',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 15,
+    paddingVertical: 10,
+    borderRadius: 25,
     alignSelf: 'flex-start',
-    marginTop: 8,
   },
   postJobBtnText: {
-    color: '#FFF',
-    fontSize: 10,
+    color: Colors.white,
     fontWeight: 'bold',
+    fontSize: 12,
   },
   bannerImagePlaceholder: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    width: 120,
+    width: 100,
     height: 100,
     justifyContent: 'center',
+    alignItems: 'center',
+    position: 'relative',
   },
   bannerClock: {
     position: 'absolute',
-    left: 0,
-    bottom: 10,
-    opacity: 0.6,
+    top: 0,
+    right: 0,
+    opacity: 0.2,
   },
   bannerPerson: {
-    zIndex: 2,
+    opacity: 0.8,
   },
   searchSection: {
     paddingHorizontal: 20,
-    marginTop: -28,
+    marginTop: -25,
   },
   searchBar: {
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
+    borderRadius: 15,
+    paddingHorizontal: 20,
+    height: 55,
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 30,
-    paddingHorizontal: 20,
-    height: 56,
-    elevation: 6,
+    justifyContent: 'space-between',
+    elevation: 10,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.15,
-    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
   },
   searchInput: {
     flex: 1,
     fontSize: 16,
-    color: '#333',
-    fontWeight: '500',
+    color: Colors.text,
   },
   quickButtonsContainer: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
     paddingHorizontal: 20,
     marginTop: 20,
-    justifyContent: 'space-between',
   },
   quickBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 12,
-    paddingVertical: 14,
-    borderRadius: 12,
-    width: (width - 50) / 2,
-    elevation: 2,
+    width: '48%',
+    padding: 12,
+    borderRadius: 15,
   },
   dashboardBtn: {
-    backgroundColor: '#0D47A1',
+    backgroundColor: '#3949AB',
   },
   whatsappBtn: {
-    backgroundColor: '#26D366',
+    backgroundColor: '#2E7D32',
   },
   quickBtnLeft: {
     flexDirection: 'row',
@@ -346,67 +308,35 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: 'rgba(255, 255, 255, 0.25)',
+    backgroundColor: 'rgba(255,255,255,0.2)',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 8,
   },
   quickBtnText: {
-    color: '#FFF',
-    fontSize: 14,
-    fontWeight: '700',
+    color: Colors.white,
+    fontSize: 13,
+    fontWeight: '600',
   },
-  section: {
-    marginTop: 28,
+  comingSoonSection: {
     paddingHorizontal: 20,
+    marginTop: 25,
   },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 15,
   },
   sectionIcon: {
     marginRight: 10,
   },
   sectionTitle: {
-    fontSize: 19,
-    fontWeight: '800',
-    color: '#1A237E',
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: Colors.text,
   },
-  cardGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 12,
-  },
-  card: {
-    backgroundColor: '#FFF',
-    width: (width - 64) / 3,
-    aspectRatio: 0.95,
-    borderRadius: 16,
-    padding: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 3,
-    borderWidth: 1,
-    borderColor: '#ECEFF1',
-  },
-  cardIconContainer: {
-    marginBottom: 10,
-  },
-  cardText: {
-    fontSize: 11,
-    textAlign: 'center',
-    color: '#263238',
-    fontWeight: '700',
-    lineHeight: 14,
-  },
-  comingSoonSection: {
-    marginTop: 28,
-    paddingHorizontal: 20,
+  bottomSpacer: {
+    height: 100,
   },
 });
 

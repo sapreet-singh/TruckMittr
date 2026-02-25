@@ -1,8 +1,9 @@
 import React from 'react';
-import { StyleSheet, View, Text, TouchableOpacity, Image } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import { Colors } from '../theme/colors';
 
 interface DriverApplicationCardProps {
   driver: {
@@ -33,19 +34,19 @@ const DriverApplicationCard: React.FC<DriverApplicationCardProps> = ({ driver })
       <Icon 
         name={isVerified ? "check-circle" : "close-circle"} 
         size={14} 
-        color={isVerified ? "#4CAF50" : "#F44336"} 
+        color={isVerified ? Colors.success : Colors.error} 
       />
       <Text style={styles.verificationLabel}>{label}</Text>
     </View>
   );
 
   return (
-    <View style={[styles.card, { borderColor: driver.isTrusted ? '#9C27B0' : '#2196F3' }]}>
+    <View style={[styles.card, { borderColor: driver.isTrusted ? '#9C27B0' : Colors.primary }]}>
       <View style={styles.cardHeader}>
         <View style={styles.profileSection}>
           <View style={styles.imageContainer}>
             <View style={styles.profileImagePlaceholder}>
-              <Ionicons name="person" size={30} color="#B0BEC5" />
+              <Ionicons name="person" size={30} color={Colors.textLight} />
             </View>
             <View style={styles.percentageBadge}>
               <Text style={styles.percentageText}>{driver.matchPercentage}%</Text>
@@ -60,7 +61,7 @@ const DriverApplicationCard: React.FC<DriverApplicationCardProps> = ({ driver })
                   key={star} 
                   name={star <= driver.rating ? "star" : "star-o"} 
                   size={14} 
-                  color="#FFB300" 
+                  color={Colors.warning} 
                   style={{ marginRight: 2 }}
                 />
               ))}
@@ -69,7 +70,7 @@ const DriverApplicationCard: React.FC<DriverApplicationCardProps> = ({ driver })
         </View>
 
         {(driver.isTrusted || driver.isVerified) && (
-          <View style={[styles.trustBadge, { backgroundColor: driver.isTrusted ? '#9C27B0' : '#2196F3' }]}>
+          <View style={[styles.trustBadge, { backgroundColor: driver.isTrusted ? '#9C27B0' : Colors.primary }]}>
             <View style={styles.trustBadgeTop}>
                <Icon name="crown" size={12} color="#FFD700" />
             </View>
@@ -99,17 +100,17 @@ const DriverApplicationCard: React.FC<DriverApplicationCardProps> = ({ driver })
 
       <View style={styles.actionButtons}>
         <TouchableOpacity style={[styles.actionBtn, styles.rejectBtn]}>
-          <Icon name="close-circle" size={18} color="#FFF" />
+          <Icon name="close-circle" size={18} color={Colors.white} />
           <Text style={styles.actionBtnText}>Reject</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[styles.actionBtn, styles.acceptBtn]}>
-          <Icon name="check-circle" size={18} color="#FFF" />
+          <Icon name="check-circle" size={18} color={Colors.white} />
           <Text style={styles.actionBtnText}>Accept</Text>
         </TouchableOpacity>
       </View>
 
       <TouchableOpacity style={styles.viewDetailsBtn}>
-        <Icon name="account-circle-outline" size={20} color="#0D47A1" />
+        <Icon name="account-circle-outline" size={20} color={Colors.primary} />
         <Text style={styles.viewDetailsText}>View Driver Details</Text>
       </TouchableOpacity>
     </View>
@@ -118,7 +119,7 @@ const DriverApplicationCard: React.FC<DriverApplicationCardProps> = ({ driver })
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.white,
     borderRadius: 15,
     padding: 15,
     marginVertical: 10,
@@ -149,7 +150,7 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     backgroundColor: '#F5F5F5',
     borderWidth: 1,
-    borderColor: '#FFB300',
+    borderColor: Colors.warning,
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden',
@@ -158,15 +159,15 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: -5,
     left: 10,
-    backgroundColor: '#FFB300',
+    backgroundColor: Colors.warning,
     borderRadius: 10,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderWidth: 1,
-    borderColor: '#FFF',
+    borderColor: Colors.white,
   },
   percentageText: {
-    color: '#FFF',
+    color: Colors.white,
     fontSize: 9,
     fontWeight: 'bold',
   },
@@ -176,11 +177,11 @@ const styles = StyleSheet.create({
   driverName: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#263238',
+    color: Colors.text,
   },
   driverId: {
     fontSize: 12,
-    color: '#78909C',
+    color: Colors.textMuted,
     marginVertical: 2,
   },
   ratingRow: {
@@ -197,7 +198,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   trustBadgeText: {
-    color: '#FFF',
+    color: Colors.white,
     fontSize: 9,
     fontWeight: 'bold',
     textAlign: 'center',
@@ -206,35 +207,35 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   detailRow: {
-    fontSize: 14,
-    color: '#546E7A',
+    fontSize: 13,
+    color: Colors.text,
     marginBottom: 4,
   },
   verificationGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginBottom: 15,
+    justifyContent: 'space-between',
   },
   verificationItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginRight: 15,
+    width: '48%',
     marginBottom: 8,
   },
   verificationLabel: {
     fontSize: 12,
-    color: '#78909C',
-    marginLeft: 4,
+    color: Colors.textMuted,
+    marginLeft: 6,
   },
   divider: {
     height: 1,
-    backgroundColor: '#F0F0F0',
-    marginBottom: 15,
+    backgroundColor: Colors.divider,
+    marginVertical: 10,
   },
   actionButtons: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 15,
+    marginBottom: 10,
   },
   actionBtn: {
     flexDirection: 'row',
@@ -245,33 +246,33 @@ const styles = StyleSheet.create({
     width: '48%',
   },
   rejectBtn: {
-    backgroundColor: '#EF5350',
+    backgroundColor: Colors.error,
   },
   acceptBtn: {
-    backgroundColor: '#43A047',
+    backgroundColor: Colors.success,
   },
   actionBtnText: {
-    color: '#FFF',
-    fontSize: 14,
+    color: Colors.white,
     fontWeight: 'bold',
     marginLeft: 8,
+    fontSize: 14,
   },
   viewDetailsBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 10,
-    borderRadius: 10,
-    backgroundColor: '#E3F2FD',
+    paddingVertical: 12,
     borderWidth: 1,
-    borderColor: '#BBDEFB',
+    borderColor: Colors.primary,
+    borderRadius: 10,
+    marginTop: 5,
   },
   viewDetailsText: {
-    color: '#0D47A1',
-    fontSize: 14,
-    fontWeight: '600',
+    color: Colors.primary,
+    fontWeight: 'bold',
     marginLeft: 8,
+    fontSize: 14,
   },
 });
 
-export default DriverApplicationCard;
+export default React.memo(DriverApplicationCard);

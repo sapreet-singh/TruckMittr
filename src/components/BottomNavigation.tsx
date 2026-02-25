@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import { Colors } from '../theme/colors';
 
 interface BottomNavigationProps {
   activeTab?: string;
@@ -18,9 +19,9 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ activeTab = 'home',
         <Ionicons 
           name={activeTab === 'home' ? "home" : "home-outline"} 
           size={24} 
-          color={activeTab === 'home' ? "#FFF" : "#90A4AE"} 
+          color={activeTab === 'home' ? Colors.white : Colors.tabInactive} 
         />
-        <Text style={[styles.navText, { color: activeTab === 'home' ? "#FFF" : "#90A4AE" }]}>Home</Text>
+        <Text style={[styles.navText, { color: activeTab === 'home' ? Colors.white : Colors.tabInactive }]}>Home</Text>
       </TouchableOpacity>
 
       <TouchableOpacity 
@@ -30,9 +31,9 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ activeTab = 'home',
         <Icon 
           name="briefcase-clock" 
           size={24} 
-          color={activeTab === 'history' ? "#FFF" : "#90A4AE"} 
+          color={activeTab === 'history' ? Colors.white : Colors.tabInactive} 
         />
-        <Text style={[styles.navText, { color: activeTab === 'history' ? "#FFF" : "#90A4AE" }]}>View Applications</Text>
+        <Text style={[styles.navText, { color: activeTab === 'history' ? Colors.white : Colors.tabInactive }]}>Applications</Text>
       </TouchableOpacity>
 
       <TouchableOpacity 
@@ -40,7 +41,7 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ activeTab = 'home',
         onPress={() => onTabPress?.('megaphone')}
       >
         <View style={styles.megaphoneContainer}>
-          <Icon name="megaphone" size={32} color="#FF9800" />
+          <Icon name="megaphone" size={32} color={Colors.warning} />
         </View>
       </TouchableOpacity>
 
@@ -51,9 +52,9 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ activeTab = 'home',
         <Icon 
           name="briefcase" 
           size={24} 
-          color={activeTab === 'jobs' ? "#FFF" : "#90A4AE"} 
+          color={activeTab === 'jobs' ? Colors.white : Colors.tabInactive} 
         />
-        <Text style={[styles.navText, { color: activeTab === 'jobs' ? "#FFF" : "#90A4AE" }]}>Jobs</Text>
+        <Text style={[styles.navText, { color: activeTab === 'jobs' ? Colors.white : Colors.tabInactive }]}>Jobs</Text>
       </TouchableOpacity>
 
       <TouchableOpacity 
@@ -63,9 +64,9 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ activeTab = 'home',
         <Ionicons 
           name={activeTab === 'profile' ? "person" : "person-outline"} 
           size={24} 
-          color={activeTab === 'profile' ? "#FFF" : "#90A4AE"} 
+          color={activeTab === 'profile' ? Colors.white : Colors.tabInactive} 
         />
-        <Text style={[styles.navText, { color: activeTab === 'profile' ? "#FFF" : "#90A4AE" }]}>Profile</Text>
+        <Text style={[styles.navText, { color: activeTab === 'profile' ? Colors.white : Colors.tabInactive }]}>Profile</Text>
       </TouchableOpacity>
     </View>
   );
@@ -77,7 +78,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     width: '100%',
     height: 70,
-    backgroundColor: '#0D47A1',
+    backgroundColor: Colors.primary,
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
@@ -98,16 +99,23 @@ const styles = StyleSheet.create({
   },
   navText: {
     fontSize: 10,
-    marginTop: 2,
-    fontWeight: '700',
+    fontWeight: '600',
+    marginTop: 4,
   },
   megaphoneContainer: {
+    backgroundColor: Colors.white,
     width: 50,
     height: 50,
+    borderRadius: 25,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: -20,
+    marginBottom: 10,
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
   },
 });
 
-export default BottomNavigation;
+export default React.memo(BottomNavigation);
